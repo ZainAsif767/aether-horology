@@ -47,6 +47,7 @@ function Inspection() {
           </button>
           <label className={styles.panel} id="explode-panel" hidden={!exploded}>
             <input type="range" id="explode" value={gap} aria-label={hero.separation}
+              style={{ backgroundSize: `${gap}% 1px, 100% 1px` }}
               onChange={event => setGap(event.currentTarget.valueAsNumber)} />
             <output htmlFor="explode">{gap}%</output>
           </label>

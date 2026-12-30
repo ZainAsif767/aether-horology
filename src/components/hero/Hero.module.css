@@ -161,7 +161,41 @@
 .tools > span { color: var(--muted); margin-right: auto; }
 .tools button { gap: 1em; }
 .tools button:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--accent-ink); }
-.panel input { width: 18vw; margin: 0; height: 44px; accent-color: var(--accent); }
+.panel input {
+  appearance: none;
+  width: 18vw;
+  margin: 0;
+  height: 44px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left center no-repeat,
+    linear-gradient(var(--muted), var(--muted)) left center no-repeat;
+  --ring: 0 0 0 1px var(--accent);
+}
+
+.panel input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  --ring: 0 0 0 1px var(--accent), 0 0 0 5px var(--night), 0 0 0 7px var(--ink);
+}
+
+.panel input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--night);
+  background: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.panel input::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 3px solid var(--night);
+  background: var(--accent);
+  box-shadow: var(--ring);
+}
 .panel output { font: 400 .875rem/1 var(--mono); min-width: 4ch; text-align: right; }
 
 @media (prefers-reduced-motion: no-preference) {

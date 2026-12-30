@@ -114,7 +114,10 @@ export default function Watch(props: WatchProps) {
         view.gap = ease(before, gap ?? (diagram ? 1 : clamp((scroll - 0.14) * 1.6)), mix);
         view.pitch = ease(view.pitch, clamp(target.pitch + scroll * 0.56, -0.95, 1.08), mix);
         view.yaw = ease(view.yaw, target.yaw, mix);
-        const diameter = size * (mode === "hero" ? 1 - 0.35 * view.gap : 1);
+        // The canvas extends 10% beyond each vertical edge. Let the separated
+        // layers fill a portrait screen while retaining clearance for the crown.
+        const separated = expanded ? Math.min(size * 0.92, face.height * 0.45) : size * 0.65;
+        const diameter = mode === "hero" ? size + (separated - size) * view.gap : size;
         const ratio = diameter / 920;
         ctx.setTransform(ratio, 0, 0, ratio, face.width / 2, face.height / 2);
         const angle = Horology.render(ctx, { ...view, finish, strap, night }, Date.now(), true);

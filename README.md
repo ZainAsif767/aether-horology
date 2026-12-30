@@ -26,11 +26,11 @@ For Vercel, import the GitHub repository with the Next.js preset and this direct
 
 ## Controls
 
-- Select **Inspect watch** to see the running movement. Drag the watch or focus it and use the arrow keys. Home or a double-click restores its orientation. On touchscreens, drag horizontally to tilt and vertically to scroll.
+- Select **Inspect watch** to see the running movement. Drag the watch or focus it and use the arrow keys. Home or a double-click restores its orientation. On touchscreens, drag in either direction within the inspector. The configurator uses horizontal drags so you can still scroll vertically.
 - The moon button lights the indices. The layers button opens a separation slider. Escape closes the expanded view, menu or certificate.
 - Under Movement, choose a numbered callout or component name. Moving the separation slider preserves the selected layer.
-- Under Moonphase, move the crown. Arrow keys advance or rewind one hour, Page Up and Page Down change one day, and Now returns to local time. Sound is opt-in.
-- Under Materials, switch between comparison metrics. Thermal resistance assumes a 1 mm thick sample with a 1 cm² area. These are illustrative properties of a fictional product. They are unsuitable for engineering validation.
+- Under Moonphase, move the crown. Expand Escapement to see wheel turns. Arrow keys advance or rewind one hour, Page Up and Page Down change one day, and Now returns to local time. Sound is opt-in.
+- Under Materials, press the current metric to cycle through density, hardness and thermal resistance. Thermal resistance assumes a 1 mm thick sample with a 1 cm² area. These are illustrative properties of a fictional product. They are unsuitable for engineering validation.
 - Save configuration stores the latest finish, strap, serial and date in this browser's local storage. Selecting another combination and saving it replaces that record. Save the PNG to keep a copy independently. Storage may be unavailable or specific to the file location, especially in private browsing. No data is sent to a server and no commercial reservation is made.
 
 ## Timing model
