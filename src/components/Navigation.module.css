@@ -10,13 +10,14 @@
   background: var(--paper) var(--grain);
   border-bottom: 1px solid var(--rule);
 }
-.skip { position: absolute; left: var(--gutter); background: var(--stock); padding: .5em; }
+.skip { position: absolute; z-index: 1; top: calc(var(--header) / 2); transform: translateY(-50%); left: var(--gutter); background: var(--stock); padding: .5em; }
 .skip:not(:focus) { clip-path: inset(50%); }
 .menu { display: none; }
 .brand { justify-self: start; }
 .links, .actions { display: flex; align-items: center; gap: clamp(22px, 3vw, 58px); }
 .links { font: 500 .925rem/1 var(--body); letter-spacing: -.02em; }
 .links a { display: grid; align-items: center; position: relative; height: var(--header); }
+.links a:focus-visible { outline-offset: -2px; box-shadow: none; }
 .links a::after {
   content: '';
   position: absolute;
@@ -40,7 +41,7 @@
 .configure svg { transition: transform .2s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .links a:hover::after { scale: 1; }
-  .configure:hover { background-color: var(--ink); border-color: var(--ink); color: var(--stock); }
+  .header .configure:hover { background-color: var(--ink); border-color: var(--ink); color: var(--stock); }
   .configure:hover svg { transform: translate(2px, -2px); color: var(--accent); }
 }
 @media (width < 1090px) {
@@ -71,7 +72,10 @@
   .links a { height: 56px; border-top: 1px solid var(--rule); font-size: 1rem; }
   .links a::after { width: 12px; margin: auto 0 auto auto; top: 0; transform: skew(-29deg); height: 12px; }
 }
-@keyframes drop { from { transform: translateY(-4px); opacity: .65; } }
+@keyframes drop {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0 0 -40px); }
+}
 @media (width < 600px) {
   .sound > span:last-child { display: none; }
   .sound { width: 44px; }
@@ -83,11 +87,10 @@
   .header .brand { font-size: 1rem; }
   .configure { padding-inline: .5em; }
 }
-@media (scripting: none) {
-  .links a[aria-current]::after { display: none; }
-}
 @media (scripting: none) and (width < 1090px) {
-  .header { display: grid; height: auto; grid-template-columns: auto 1fr; grid-template-rows: var(--header) auto; position: relative; }
+  .header { height: auto; grid-template-columns: auto 1fr; grid-template-rows: var(--header) auto; }
+  /* The always-visible second row adds a 44px link and two rules. */
+  .header + main, .header + main > section { scroll-margin-top: 46px; }
   .menu { display: none; }
   .links { order: 3; display: flex; grid-column: 1/-1; justify-content: space-between; gap: .25rem; border-top: 1px solid var(--rule); }
   .links a { height: 44px; border: none; font-size: clamp(.6875rem, 3vw, .925rem); }

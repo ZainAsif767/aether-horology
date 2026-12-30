@@ -46,7 +46,7 @@ function ChapterRing() {
       <g data-hand="" transform="rotate(-111.86)" stroke="var(--accent)">
         <path strokeWidth="4" d="M-540 -240 A591 591 0 0 1 0 -591"/>
         <path fill="var(--accent)" d="M-10 -604H10L0 -579Z"/>
-        <path strokeWidth="4" d="M0 -635v92"/>
+        <path strokeWidth="4" d="M0 -608v65"/>
       </g>
     </svg>
   );

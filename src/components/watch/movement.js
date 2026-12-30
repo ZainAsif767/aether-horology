@@ -1110,6 +1110,8 @@ export const Horology = (() => {
     if (night) {
       c.save();
       c.globalCompositeOperation = 'source-atop';
+      // Ease off the tint as the train emerges from under the dial.
+      c.globalAlpha = 1 - gap * 0.85;
       c.fillStyle = '#010514c9';
       c.fillRect(-1500, -1500, 3000, 3000);
       c.restore();

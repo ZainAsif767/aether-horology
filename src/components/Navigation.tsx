@@ -10,7 +10,7 @@ const configure = nav[nav.length - 1];
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<SectionId>(nav[0].id);
+  const [active, setActive] = useState<SectionId>();
   const menu = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 
@@ -39,6 +39,9 @@ export default function Navigation() {
     function outside(event: Event) {
       if (!header.current?.contains(event.target as Node)) setOpen(false);
     }
+    const desktop = window.matchMedia('(width >= 1090px)');
+    desktop.addEventListener('change', () => setOpen(false), { signal });
+    window.addEventListener('hashchange', () => setOpen(false), { signal });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -53,7 +56,7 @@ export default function Navigation() {
 
   return (
     <header ref={header} className={styles.header} onClick={event => {
-      if ((event.target as Element).closest('a')) setOpen(false);
+      if (!menu.current?.contains(event.target as Node)) setOpen(false);
     }}>
       <a className={styles.skip} href="#main">{brand.skip}</a>
       <Brand className={styles.brand} />
