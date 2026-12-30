@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { brand, seo, specs } from '@/content';
 
-// Static exports have no request origin. Only publish absolute URLs once known.
-export const siteUrl = process.env.SITE_URL ? new URL('/', process.env.SITE_URL) : undefined;
+// Vercel supplies a bare hostname. Prefer an explicit canonical origin when set.
+const host = process.env.SITE_URL?.trim() || process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+export const siteUrl = host ? new URL('/', /^https?:\/\//i.test(host) ? host : `https://${host}`) : undefined;
 const { title, description, social } = seo;
 const image = siteUrl ? new URL(social.src, siteUrl).href : undefined;
 const images = image

@@ -2,12 +2,10 @@
 
 import { inView } from 'motion';
 import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
-import styles from './system.module.css';
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
 
 export function IndexSweep({ onDone }: { onDone?: () => void }) {
-  const strip = useRef<HTMLDivElement>(null);
   const finish = useEffectEvent(() => {
     document.documentElement.dataset.ready = '';
     window.dispatchEvent(new Event('aether:ready'));
@@ -15,26 +13,14 @@ export function IndexSweep({ onDone }: { onDone?: () => void }) {
   });
 
   useEffect(() => {
-    const preference = matchMedia(reducedMotion);
-    const sweep = !preference.matches && strip.current?.animate?.(
-      [{ transform: 'translateX(-100%)' }, { transform: 'translateX(100vw)' }],
-      { duration: 620, easing: 'cubic-bezier(.27,.65,.38,1)' },
-    );
-    // Defer even the instant path so the Strict Mode test mount can cancel it.
-    const timer = window.setTimeout(() => finish(), sweep ? 620 : 0);
-    function stop() {
-      if (sweep) sweep.cancel();
-    }
-    preference.addEventListener('change', stop);
+    const frame = requestAnimationFrame(finish);
     return () => {
-      window.clearTimeout(timer);
-      stop();
-      preference.removeEventListener('change', stop);
+      cancelAnimationFrame(frame);
       delete document.documentElement.dataset.ready;
     };
   }, []);
 
-  return <div className={styles.sweep} aria-hidden="true"><div ref={strip} /></div>;
+  return null;
 }
 
 type RevealProps = {
@@ -55,8 +41,8 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     const stop = inView(element, () => {
       if (preference.matches || element.matches(':focus-within')) return;
       movement = element.animate?.(
-        [{ transform: 'translateY(18px)', opacity: .34 }, { transform: 'none', opacity: 1 }],
-        { duration: 490, easing: 'cubic-bezier(.22,1,.36,1)', delay: delay * 1000, fill: 'backwards' },
+        [{ transform: 'translateY(14px)', opacity: .28 }, { transform: 'none', opacity: 1 }],
+        { duration: 720, easing: 'cubic-bezier(.2,.7,.24,1)', delay: delay * 1000, fill: 'backwards' },
       );
     });
     const cancel = () => movement?.cancel();

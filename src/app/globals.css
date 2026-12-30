@@ -1,16 +1,10 @@
-@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/bodoni-moda/latin-400.css';
+@import '@fontsource/bodoni-moda/latin-400-italic.css';
 
 @font-face {
-  font-family: Inter;
-  src: url('../../fonts/inter.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('../../fonts/spacegrotesk.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -22,29 +16,27 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: #f2f1ec;
-  --stock: #fcfbf6;
-  --ink: #181917;
-  --muted: #575952;
-  --rule: #c4c4bd;
-  --accent: #ff511c;
-  --accent-ink: #b62f00;
-  --night: #171a1e;
-  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 168 168' width='168' height='168' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
-  --display: Anton, Impact, sans-serif;
-  --heading: 'Space Grotesk', Arial, sans-serif;
-  --body: Inter, Arial, sans-serif;
+  color-scheme: dark;
+  --paper: #06090c;
+  --stock: #10151b;
+  --ink: #f4f4f0;
+  --muted: #b7bfc7;
+  --rule: rgb(183 191 199 / 22%);
+  --accent: #ff672f;
+  --accent-ink: #ff895b;
+  --night: #06090c;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 168 168' width='168' height='168' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+  --display: 'Bodoni Moda', 'Bodoni MT', 'Times New Roman', serif;
+  --heading: var(--display);
+  --body: Manrope, Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
-  --header: 80px;
+  --header: clamp(84px, 7.2vw, 112px);
   --gutter: clamp(20px, 5vw, 112px);
-  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease: cubic-bezier(.2, .7, .24, 1);
 }
 
 @media (width < 768px) {
-  :root {
-    --header: 68px;
-  }
+  :root { --header: 72px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,7 +48,7 @@ html {
 
 body {
   color: var(--ink);
-  background: var(--paper) var(--grain);
+  background: var(--paper);
   font: 400 1rem/1.55 var(--body);
   -webkit-font-smoothing: antialiased;
 }
@@ -67,14 +59,14 @@ body, h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd, fieldset {
 
 h1, h2, h3 {
   font-family: var(--heading);
+  font-weight: 400;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(44px, 5vw, 100px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.06em;
+  font-size: clamp(2.45rem, 5vw, 6.25rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
 }
 
 :where(fieldset, legend, ul, ol, button) {
@@ -93,7 +85,7 @@ a, button, input[type='range'], input[type='radio'], summary {
 button:disabled { cursor: default; }
 svg, canvas, img { display: block; }
 [hidden] { display: none !important; }
-::selection { background: var(--accent); color: var(--ink); }
+::selection { background: var(--accent-ink); color: var(--night); }
 
 :focus-visible {
   outline: 2px solid var(--ink);
@@ -111,9 +103,9 @@ svg, canvas, img { display: block; }
 }
 
 .micro {
-  font: 500 .75rem/1.4 var(--mono);
+  font: 600 .6875rem/1.5 var(--body);
   text-transform: uppercase;
-  letter-spacing: .075em;
+  letter-spacing: .18em;
 }
 
 :where(.action, .action-outline, .tool) {
@@ -121,23 +113,24 @@ svg, canvas, img { display: block; }
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border: 1px solid;
-  border-radius: 2px;
-  transition: scale 150ms var(--ease), color 180ms ease,
-    background-color 180ms ease, border-color 180ms ease;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 0;
+  transition: scale .2s var(--ease), color .3s ease,
+    background-color .3s ease, border-color .3s ease;
 }
 
 :where(.action, .action-outline) {
-  gap: 1.6em;
-  padding: 0 1.45em;
-  font: 600 .9375rem/1.15 var(--body);
-  letter-spacing: -.025em;
+  gap: 1.35em;
+  padding: .75em 1.65em;
+  font: 600 .6875rem/1.4 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .14em;
 }
 
 :where(.action) {
-  min-height: 54px;
+  min-height: 52px;
   background: var(--ink);
-  color: var(--stock);
+  color: var(--paper);
   border-color: var(--ink);
 }
 
@@ -145,27 +138,31 @@ svg, canvas, img { display: block; }
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border-color: color-mix(in srgb, currentColor 30%, transparent);
 }
 
 :where(.action, .action-outline, .tool) > svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
-  stroke-width: 1.8;
+  stroke-width: 1.45;
 }
 
 :where(.tool):is([aria-pressed='true'], [aria-expanded='true']) {
-  background: var(--accent);
-  color: var(--ink);
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :where(.action, .action-outline):hover:not(:disabled) {
-    background-color: var(--accent);
-    border-color: var(--accent);
+  :where(.action):hover:not(:disabled) {
+    background-color: var(--stock);
+    border-color: var(--ink);
     color: var(--ink);
+  }
+
+  :where(.action-outline):hover:not(:disabled) {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
   }
 
   :where(.tool):hover:not(:disabled) {

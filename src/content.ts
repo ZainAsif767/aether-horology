@@ -18,8 +18,8 @@ export const brand = {
 
 export const nav = [
   { id: 'overview', label: 'Overview' },
-  { id: 'architecture', label: 'Architecture' },
-  { id: 'simulator', label: 'Simulator' },
+  { id: 'architecture', label: 'Movement' },
+  { id: 'simulator', label: 'Moonphase' },
   { id: 'materials', label: 'Materials' },
   { id: 'configure', label: 'Configure' },
 ] as const;
@@ -43,7 +43,9 @@ export const hero = {
   kicker: 'Caliber',
   title: 'X-01',
   subtitle: 'Tourbillon & Orbital Moonphase',
-  cta: 'Explore movement',
+  cta: 'Explore the movement',
+  inspect: 'Inspect watch',
+  scroll: 'Scroll to discover',
   watchLabel: `Caliber X-01. ${tilt}`,
   watchAlt: 'Caliber X-01 with a skeleton dial, orange seconds hand and black rubber strap',
   drag: 'Drag to rotate',
@@ -68,7 +70,7 @@ export const specs = [
 export const architecture = {
   kicker: nav[1].label,
   title: 'Inside the X-01',
-  intro: 'Separate the five layers and select a part to see how it works.',
+  intro: 'Select any of the five layers to see how it works.',
   watchLabel: 'Five layers of the X-01, from the sapphire bezel to the caseback',
   components: 'Movement layers',
   separation: 'Layer separation',
@@ -88,37 +90,37 @@ export const layers: readonly Layer[] = [
   {
     name: 'Sapphire bezel',
     title: 'Sapphire crystal',
-    description: 'A clear sapphire disc protects the dial. Tilt the case to catch the light along its polished edge.',
+    description: 'A clear disc of sapphire protects the dial. Its polished edge catches the light as the case tilts.',
   },
   {
     name: 'Skeletonized dial',
     title: 'Orbital moonphase',
-    description: 'Open bridges reveal the wheels below. A small satellite circles the moon every 29.53 days to mark its phase.',
+    description: 'Open bridges reveal the wheels below. A satellite marks the lunar phase, circling the moon once every 29.53 days.',
   },
   {
     name: 'Tourbillon bridge',
     title: 'Silicon hairspring',
-    description: 'A silicon hairspring sets the 4 Hz rhythm. The cage turns once a minute on a titanium bridge to average out timing errors caused by gravity.',
+    description: 'A silicon hairspring sets the 4 Hz rhythm. On a titanium bridge, the cage turns once a minute to average out timing errors caused by gravity.',
   },
   {
     name: 'Mainplate gear train',
     title: 'From hours to seconds',
-    description: 'The center wheel turns once an hour. In that time the third wheel turns eight times in reverse and the seconds wheel turns 60 times. Jeweled pivots reduce friction.',
+    description: 'Each hour, the center wheel turns once, the third wheel eight times in reverse and the seconds wheel 60 times. Jeweled pivots reduce friction.',
   },
   {
     name: 'Carbon-titanium caseback',
     title: 'Ceramic ball bearings',
-    description: 'A carbon shell saves weight. Inside the titanium housing, ceramic bearings let the winding rotor spin as your wrist moves.',
+    description: 'A carbon shell saves weight. Inside the titanium housing, the winding rotor spins on ceramic bearings as your wrist moves.',
   },
 ];
 
 export const simulator = {
   kicker: nav[2].label,
-  title: 'Time in motion',
-  intro: 'Drag the crown through one lunar cycle. The orange arc shows the power left in the spring, which rewinds every 72 hours.',
+  title: 'One lunar cycle',
+  intro: 'Drag the crown to follow the moon over 29.53 days. The orange arc shows the remaining power reserve.',
   watchLabel: 'Orbital moonphase and gear train with an orange arc showing the power reserve',
   crown: 'Crown offset in minutes',
-  instructions: 'Use the arrow keys to move one hour or Page Up and Page Down to move one day.',
+  instructions: 'Use the arrow keys to move by an hour, or Page Up and Page Down to move by a day.',
   now: 'Now',
   end: '+29.53 days',
   phase: 'Orbital moonphase',
@@ -127,8 +129,8 @@ export const simulator = {
   wheels: ['Center', 'Third', 'Seconds'],
   escapement: 'Escapement',
   rate: '28,800 VPH',
-  beat: 'At 4 Hz, the balance swings back and forth four times a second. Each half-swing releases one tick.',
-  note: 'The moon follows an average lunar cycle. The simulation starts with a fully wound spring.',
+  beat: 'The balance makes four full swings per second at 4 Hz. Each half-swing releases one tick.',
+  note: 'The simulation follows an average lunar cycle. The spring starts fully wound and rewinds every 72 hours.',
   phases: [
     'New moon',
     'Waxing crescent',
@@ -143,8 +145,8 @@ export const simulator = {
 
 export const materials = {
   kicker: nav[3].label,
-  title: 'Material lab',
-  intro: 'Compare the case, caseback and crystal.',
+  title: 'Case and crystal',
+  intro: 'Compare titanium, forged carbon and sapphire.',
   compare: 'Compare materials by',
   note: 'Values are estimates for this concept watch.',
 } as const;
@@ -154,19 +156,19 @@ export const metrics = [
     name: 'Density',
     unit: 'g/cm³',
     max: 5,
-    note: 'At the same volume, the less dense material weighs less.',
+    note: 'For equal volumes, a lower density means less weight.',
   },
   {
     name: 'Hardness',
     unit: 'HV',
     max: 2100,
-    note: 'Vickers hardness measures resistance to indentation. The carbon reading varies with the resin and fiber placement.',
+    note: 'Vickers hardness measures resistance to indentation. For carbon, the result depends on the resin and fiber placement.',
   },
   {
     name: 'Thermal resistance',
     unit: 'K/W',
     max: 18,
-    note: 'Higher resistance slows heat flow. The model compares heat flow through samples 1 mm thick with a surface area of 1 cm².',
+    note: 'Higher resistance slows heat flow. The model assumes samples 1 mm thick with a surface area of 1 cm².',
   },
 ] as const;
 
@@ -205,12 +207,12 @@ export const straps = ['Black Rubber', 'Midnight Textile', 'Chestnut Leather'] a
 export const configure = {
   kicker: 'Bespoke edition',
   title: 'Your X-01',
-  intro: 'Choose a case finish and strap for your X-01.',
+  intro: 'Choose a case finish and strap.',
   watchLabel: `Configured Caliber X-01. ${tilt}`,
   finish: 'Case finish',
   strap: 'Strap material',
   reserve: 'Save configuration',
-  note: 'Save in this browser and download a digital certificate. No order or payment is made.',
+  note: 'Save your choices in this browser and download a digital certificate. No order or payment is made.',
 } as const;
 
 export const certificate = {
@@ -235,10 +237,10 @@ export const notFound = {
 
 export const seo = {
   title: 'AETHER Horology — Caliber X-01',
-  description: 'Explore the X-01 concept watch. Separate its five layers, follow the tourbillon and orbital moonphase, then choose a case finish and strap.',
+  description: 'Explore the tourbillon and orbital moonphase of the Aether X-01 concept watch. See the movement in five layers and choose your own case finish and strap.',
   social: {
     src: '/aether-x01.jpg',
-    alt: hero.watchAlt,
+    alt: 'Aether Caliber X-01 suspended above a lunar landscape',
     width: 1200,
     height: 630,
   } satisfies Media,

@@ -1,34 +1,31 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: .41em;
+  gap: .64em;
   min-height: 44px;
-  font: 700 1.5rem/1 var(--heading);
-  letter-spacing: .025em;
+  font: 570 clamp(1.125rem, 1.4vw, 1.5rem)/1 var(--body);
+  letter-spacing: .26em;
+  white-space: nowrap;
 }
 
 .brand svg {
   flex-shrink: 0;
-  width: 1.42em;
+  width: 1.65em;
   height: auto;
-  color: var(--accent);
 }
 
 .label {
   display: flex;
   align-items: center;
-  gap: 1em;
+  gap: 1.2em;
 }
 
 .label::before {
   content: '';
-  flex-shrink: 0;
-  width: 1.5em;
-  height: 1em;
-  margin-inline: .25em;
-  background: linear-gradient(90deg, var(--accent) 22%, transparent 22% 39%,
-    var(--accent) 39% 61%, transparent 61% 78%, var(--accent) 78%);
-  transform: skew(-29deg);
+  flex: none;
+  width: 2.8em;
+  height: 1px;
+  background: var(--accent);
 }
 
 .rule {
@@ -36,25 +33,6 @@
   border: 0;
   margin: 0;
   background: var(--rule);
-}
-
-.sweep {
-  position: fixed;
-  top: calc(var(--header) - 2px);
-  inset-inline: 0;
-  z-index: 999;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.sweep > div {
-  position: relative;
-  height: 10px;
-  width: clamp(100px, 15vw, 250px);
-  border-right: 2px solid var(--accent);
-  background: repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 7px) top / 100% 5px no-repeat;
-  mask-image: linear-gradient(to right, transparent, #000);
-  transform: translateX(-100%);
 }
 
 .status:not(:empty) {
@@ -72,15 +50,16 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: .65em;
+  gap: 1em;
   min-height: 44px;
-  font: 500 .875rem/1 var(--body);
-  letter-spacing: -.025em;
+  font: 550 .6875rem/1.4 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .13em;
   white-space: nowrap;
 }
 
 .labeled > span:last-child {
-  min-width: 4.9em;
+  min-width: 7.35em;
   text-align: left;
 }
 
@@ -88,23 +67,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 18px;
-  height: 18px;
-  transition: color 160ms ease;
+  width: 21px;
+  height: 20px;
+  transition: color .25s ease;
 }
 
 .meter i {
-  width: 2px;
+  width: 1px;
   height: 6px;
   background: currentColor;
 }
 
-.meter i:nth-child(2) { height: 13px; animation-delay: -.2s; }
-.meter i:nth-child(3) { height: 18px; animation-delay: -.4s; }
-.meter i:nth-child(4) { height: 11px; animation-delay: -.1s; }
-.meter i:nth-child(5) { height: 7px; animation-delay: -.3s; }
+.meter i:nth-child(2) { height: 13px; animation-delay: -.125s; }
+.meter i:nth-child(3) { height: 9px; animation-delay: -.375s; }
+.meter i:nth-child(4) { height: 18px; animation-delay: -.25s; }
+.meter i:nth-child(5) { height: 10px; animation-delay: -.5s; }
+.meter i:nth-child(6) { height: 5px; animation-delay: -.625s; }
 
-.labeled[aria-pressed='true'] .meter { color: var(--accent-ink); }
+.sound[aria-pressed='true'] .meter { color: var(--accent-ink); }
 
 @media (hover: hover) and (pointer: fine) {
   .labeled:hover .meter { color: var(--accent-ink); }
@@ -113,17 +93,17 @@
 @media (prefers-reduced-motion: no-preference) {
   .meter[data-playing='true'] i {
     animation-name: pulse;
-    animation-duration: .5s;
+    animation-duration: .75s;
     animation-iteration-count: infinite;
     animation-timing-function: var(--ease);
   }
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scaleY(.42); }
-  28% { transform: scaleY(1); }
-  60% { transform: scaleY(.62); }
-  75% { transform: scaleY(.87); }
+  0%, 100% { transform: scaleY(.4); }
+  15% { transform: scaleY(1); }
+  50% { transform: scaleY(.45); }
+  66% { transform: scaleY(.84); }
 }
 
 @media (scripting: none) {

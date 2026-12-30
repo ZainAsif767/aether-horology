@@ -134,7 +134,7 @@ export function SoundToggle({ compact, className = '' }: { compact?: boolean; cl
       onClick={sound.toggle}
     >
       <span aria-hidden="true" className={styles.meter} data-playing={visible && sound.enabled}>
-        <i /><i /><i /><i /><i />
+        <i /><i /><i /><i /><i /><i />
       </span>
       {!compact && <span>{sound.enabled ? controls.soundOn : controls.soundOff}</span>}
     </button>
