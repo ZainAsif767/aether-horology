@@ -44,7 +44,7 @@ function ChapterRing() {
           transform={`rotate(${n * 6}) translate(0 -620) rotate(${-n * 6})`}>{String(n).padStart(2, "0")}</text>
       ))}
       <g data-hand="" transform="rotate(-111.86)" stroke="var(--accent)">
-        <path strokeWidth="4" d="M-343 -481 A591 591 0 0 1 0 -591"/>
+        <path strokeWidth="4" d="M-540 -240 A591 591 0 0 1 0 -591"/>
         <path fill="var(--accent)" d="M-10 -604H10L0 -579Z"/>
         <path strokeWidth="4" d="M0 -635v92"/>
       </g>

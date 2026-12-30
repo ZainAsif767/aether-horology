@@ -22,7 +22,7 @@
 .frame[data-night="true"] { color: var(--rule); }
 
 .scale, .poster {
-  --size: min(67cqw, 78cqh, 70svh);
+  --size: var(--watch-size, min(67cqw, 78cqh, 70svh));
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
@@ -32,7 +32,7 @@
 }
 
 @container (max-width: 680px) {
-  .scale, .poster { --size: min(71cqw, 78cqh); }
+  .scale, .poster { --size: var(--watch-size, min(71cqw, 78cqh)); }
 }
 
 .frame[data-expanded="true"] :is(.scale, .poster) { --size: min(78cqw, 83cqh); }

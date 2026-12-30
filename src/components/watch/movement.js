@@ -543,22 +543,55 @@ export const Horology = (() => {
   const train = [
     [-126, -177, 112, 72, 6, 0, -1 / 6],
     [103, -175, 105, 68, 6, 0, 0.18],
+    [-256, -65, 57, 32, 6, 1, 8],
+    [254, -80, 63, 38, 7, 0, -7],
     [244, 97, 94, 53, 7, 1, 1.45],
     [-246, 86, 86, 48, 6, 1, -2.2],
     [-165, 214, 66, 38, 5, 0, 4.5],
     [146, 226, 71, 44, 5, 0, -4.25],
-    [-256, -65, 57, 32, 6, 1, 8],
-    [254, -80, 63, 38, 7, 0, -7],
     [0, 0, 109, 80, 7, 1, 1],
     [-110, 52, 92, 75, 5, 0, -8],
     [-57, 142, 70, 60, 6, 1, 60],
     [60, 184, 57, 15, 4, 0, -960],
   ];
-  function gears(t) {
+  // A darker copy of each cut wheel preserves the teeth and spoke openings
+  // through its thickness, including when the train is turning.
+  function flank(face, teeth, warm) {
+    const { rx, ry } = face;
+    return part(['flank', rx, teeth, warm].join(), rx, ry, () => {
+      draw(face);
+      c.globalCompositeOperation = 'source-atop';
+      c.fillStyle = warm ? '#451c0ab3' : '#090d16a8';
+      c.fillRect(-rx, -ry, rx * 2, ry * 2);
+    });
+  }
+  function gears(t, gap, u, v) {
     draw(trainPlate());
-    for (const [x, y, r, n, s, w, v] of train) {
-      draw(wheel(r, n, s, w), x, y, ((t * TAU) / 3600) * v);
-      jewel(x, y, 9);
+    if (gap > 0) {
+      const shadows = part('trainShadows', 410, 410, () => {
+        for (const [x, y, r] of train) {
+          disc(x + 11, y + 13, r + 13, rad(x + 11, y + 13, r + 13, '#000', '#000', [0.8, '#000e'], '#0000'));
+        }
+      }, 0.7);
+      c.globalAlpha = gap;
+      draw(shadows);
+      c.globalAlpha = 1;
+    }
+    for (const [x, y, r, n, s, w, speed] of train) {
+      const angle = ((t * TAU) / 3600) * speed;
+      const face = wheel(r, n, s, w);
+      const height = gap * (w ? 17 : 12);
+      if (height > 0) {
+        const side = flank(face, n, w);
+        const slices = Math.ceil(height / 2);
+        for (let i = 0; i < slices; i++) {
+          const z = height * i / slices;
+          draw(side, x - u * z, y - v * z, angle);
+        }
+      }
+      const cx = x - u * height, cy = y - v * height;
+      draw(face, cx, cy, angle);
+      jewel(cx, cy, 9);
     }
   }
   function bridges() {
@@ -578,6 +611,8 @@ export const Horology = (() => {
         scratch(q, -270, 161, 187, 132, 2000);
         shape('M-229 213 L-106 179 L-111 203 L-217 244Z', '#07090c', '#686972', 2);
         screw(-250, 226, 12, -0.7);
+        disc(-150, 184, 17, black(1), bright(2), 1.5);
+        screw(-150, 184, 11, -0.4);
         c.restore();
       }
       bevel('M-59 107 L-60 7 L-25 -34 L25 -34 L60 7 L59 107Z', black(0.1), 4, 8);
@@ -708,6 +743,14 @@ export const Horology = (() => {
       ring(356, 27, lin(-250, -265, 330, 277, '#2d2e31', '#090a0e', '#18191d', '#08090b'));
       brush(355, 25, 4300, 0.115);
       ring(329, 3, black(1));
+      // Carry the hand arbor and reserve pivot across the dial opening.
+      bevel(
+        'M-335 -49 L-132 -42 L0 -16 L175 -53 L335 -66 V-44 L177 -31 L0 14 L-132 -15 L-335 -27Z',
+        lin(-300, -24, 330, -32, '#26292c', '#101217', '#383a3e', '#0b0c0e', '#27292c'),
+        2,
+        4,
+      );
+      disc(0, 0, 32, '#111317', bright(0.3), 3);
       radial(240, (i) => {
         if (i % 20) box(-0.84, -390, 1.68, i % 4 === 0 ? 19 : 7, 0, i % 4 === 0 ? '#eeeef0' : '#a4a6a8');
         if (i % 20 === 0) {
@@ -772,11 +815,6 @@ export const Horology = (() => {
           index(11, -13);
           index(11, 13);
         } else index(14, 0);
-      });
-      at(0, 184, 0, () => {
-        for (const s of [-1, 1]) {
-          at(s * 150, 0, 0, () => screw(0, 0, 11, -0.4));
-        }
       });
     });
   }
@@ -975,7 +1013,7 @@ export const Horology = (() => {
     });
     layer(1, 55, () => {
       wall(412, 19, 'dark');
-      gears(t);
+      gears(t, gap, u, v);
       disc(0, 0, 385, lin(-310, -142, 240, 290, '#05060938', '#05060916', '#05060930', '#08091028'));
     });
     layer(2, 35, () => {
