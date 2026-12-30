@@ -110,6 +110,7 @@ function Diagram({ active, select }: { active: number; select: (index: number) =
 
   return (
     <div className={styles.assembly}>
+      <p className={styles.guide}>{architecture.intro}</p>
       <div className={styles.diagram} ref={diagram}>
         <Watch className={styles.watch} mode="architecture" gap={distance / 100} onGapChange={align} />
         <svg ref={lines} className={styles.leaders} viewBox="0 0 600 600" aria-hidden>

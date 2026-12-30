@@ -143,9 +143,11 @@ export default function Watch(props: WatchProps) {
     const resize = new ResizeObserver(() => {
       const w = face.clientWidth, h = face.clientHeight;
       if (!w || !h) return;
-      const ratio = Math.min(2, Math.max(devicePixelRatio, 1.6), 2048 / Math.max(w, h));
+      const minimum = diagram && w < 520 ? 2 : 1.6;
+      const ratio = Math.min(2, Math.max(devicePixelRatio, minimum), 2048 / Math.max(w, h));
       face.width = Math.round(w * ratio);
       face.height = Math.round(h * ratio);
+      if (diagram) ctx.imageSmoothingQuality = "medium";
       backing.width = Math.round(w * 0.45);
       backing.height = Math.round(h * 0.45);
       size = scale.getBoundingClientRect().width * ratio;

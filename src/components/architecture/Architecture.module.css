@@ -194,12 +194,13 @@
   max-width: 41rem;
 }
 
-.index p {
+.index p, .guide {
   color: var(--muted);
   font-size: clamp(.9375rem, 1.12vw, 1.25rem);
   line-height: 1.65;
 }
 
+.guide { display: none; }
 .layers p { margin-bottom: 1.25rem; }
 
 .layers button {
@@ -273,6 +274,8 @@
   .photo img { mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 23%) 38%, black 63%); }
   .cutaway { grid-template-columns: 1fr; gap: 2rem; }
   .assembly { width: min(100%, max(420px, 50svh)); }
+  .guide { display: block; text-align: center; margin-bottom: 1rem; text-wrap: balance; }
+  .layers p { display: none; }
   .separation { max-width: none; margin-top: 12px; }
   .index { max-width: none; }
   .explanation { grid-row: 1; }
@@ -308,7 +311,7 @@
 }
 
 @media (scripting: none) {
-  .layers, .separation { display: none; }
+  .layers, .separation, .guide { display: none; }
   .index { display: block; }
   .explanation { gap: 2rem; }
   .explanation [data-active] { grid-area: auto; visibility: visible; }

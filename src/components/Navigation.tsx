@@ -69,6 +69,10 @@ export default function Navigation() {
       data-open={open}
       className={styles.header}
       onClick={event => {
+        if (open && event.target === event.currentTarget) {
+          setOpen(false);
+          menu.current?.focus();
+        }
         if ((event.target as Element).closest('a')) setOpen(false);
       }}
     >

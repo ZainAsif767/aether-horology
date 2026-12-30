@@ -126,7 +126,7 @@ function Escapement({ minutes }: { minutes: number }) {
           <span className="micro">{simulator.escapement}</span>
           <svg viewBox="0 0 512 48" preserveAspectRatio="none" aria-hidden>
             <defs>
-              <path id="half-swing" d={`M0 24${impulse}L64 24`} fill="none" stroke="var(--accent)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+              <path id="half-swing" d={`M0 24${impulse}L64 24`} fill="none" stroke="var(--muted)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
             </defs>
             <g>{Array.from({ length: 9 }, (_, i) => <use key={i} href="#half-swing" x={64 * i} />)}</g>
           </svg>

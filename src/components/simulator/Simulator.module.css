@@ -126,7 +126,7 @@
   letter-spacing: -.025em;
 }
 .readings > div:last-child { text-align: end; white-space: nowrap; }
-.readings > div:last-child dd { color: var(--accent-ink); }
+.readings > div:last-child dd { color: var(--muted); }
 .static { display: none; }
 .instrument {
   position: relative;

@@ -89,6 +89,17 @@
   to { translate: 0 0; }
 }
 
+@media (width >= 760px) and (orientation: portrait) {
+  .terrain {
+    /* Pin the moon's lit rim just beyond the copy as the sky grows. */
+    width: min(182svh, 241vw);
+    left: 39.5%;
+    transform: translate(-47.9%, -50%);
+  }
+
+  .anchor { height: min(75%, 74vw); }
+}
+
 @media (width < 760px) {
   .landscape {
     transform-origin: 50% 35%;
