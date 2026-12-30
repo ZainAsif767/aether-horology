@@ -13,7 +13,7 @@ Use Node.js 24 LTS and npm. Install the locked dependencies with `npm ci` and st
 | `npm run build` | Build the Next.js application |
 | `npm start` | Start the production Next.js server locally |
 
-For Vercel, import the GitHub repository with the Next.js preset and this directory as the project root. Leave build and output settings at their defaults. Select the branch containing the redesign as your production branch. Set `SITE_URL` to your final HTTPS origin if using a custom domain. Otherwise the site can use Vercel’s production project URL for canonical links, social previews and the sitemap.
+Vercel builds the Next.js project from the repository root. Pushes to the `showcase` branch trigger production deployments for `aether-horology`. Set `SITE_URL` to your final HTTPS origin if using a custom domain. Otherwise the site can use Vercel’s production project URL for canonical links, social previews and the sitemap.
 
 ## Source map
 
