@@ -198,7 +198,7 @@ export const Horology = (() => {
     ],
   ];
   const metal = (a) => cone(a, ...cases[finish]);
-  function label(t, x, y, size, col, weight = 500, spacing = 0, font = 'Inter,Arial,sans-serif') {
+  function label(t, x, y, size, col, weight = 500, spacing = 0, font = 'Manrope,Arial,sans-serif') {
     c.font = weight + ' ' + size + 'px ' + font;
     c.fillStyle = col;
     c.textAlign = 'center';
@@ -1122,64 +1122,11 @@ export const Horology = (() => {
       });
     }
     if (incremental) c.restore();
-    // Extend the projected seconds hand onto the stationary paper scale.
+    // Extend the projected seconds hand onto the stationary chapter ring.
     const handAngle = (t * TAU) / 60;
     const angle = Math.atan2(a * sin(handAngle) - e * cos(handAngle), f * cos(handAngle) - b * sin(handAngle));
     const [x, y] = position(3, 18);
     return angle + Math.asin((x * cos(angle) + y * sin(angle)) / 591);
-  }
-  function specimen(ctx, kind) {
-    c = ctx;
-    seed = 2026;
-    if (kind === 0) {
-      c.fillStyle = lin(
-        -300,
-        120,
-        320,
-        -110,
-        '#191c22',
-        '#5f6164',
-        '#e8e7e5',
-        '#6b6f74',
-        '#24272d',
-        '#a4a7ad',
-        '#41454e',
-      );
-      c.fillRect(-360, -260, 720, 520);
-      for (let i = 0; i < 36000; i++) {
-        let x = rand() * 900 - 460,
-          y = rand() * 500 - 260;
-        c.globalAlpha = rand() * 0.32;
-        shape('M' + x + ' ' + y + 'l100 -37', null, rand() > 0.5 ? '#000' : '#fff', rand() * 0.8);
-      }
-      c.globalAlpha = 1;
-    } else if (kind === 1) {
-      c.fillStyle = '#0b0c0f';
-      c.fillRect(-360, -260, 720, 520);
-      for (let i = 0; i < 1800; i++)
-        at(rand() * 820 - 410, rand() * 580 - 290, rand() * PI, () => {
-          c.scale(0.4 + rand(), 0.25 + rand());
-          c.globalAlpha = rand() * 0.8;
-          const p = path('M-57 -12 L41 -9 L76 5 L-34 16Z');
-          paint(p, lin(-40, -20, 13, 10, '#0b0c0e', '#45484c', '#111217', '#93999f'));
-          c.clip(p);
-          for (let j = 0; j < 12; j++) box(-60, rand() * 27 - 13, 150, rand() * 2, 0, '#0007');
-        });
-    } else {
-      const colors = ['#080f1f', '#1a3054', '#7292b4', '#d8f8ff', '#385879', '#0f213b', '#051023'];
-      c.fillStyle = lin(-250, -87, 203, 189, ...colors);
-      c.fillRect(-360, -260, 720, 520);
-      for (let i = -5; i <= 5; i++)
-        at(i * 102, 0, -0.66, () => {
-          shape(
-            'M-45 -500 L60 -500 L28 500 L-40 500Z',
-            lin(-67, -170, 40, 150, ...colors.slice((i + 5) % 4)),
-            '#e5ffff66',
-            1,
-          );
-          shape('M-45 -500 L26 500 L-40 500Z', lin(0, -260, 0, 227, '#08173800', '#d8f8ff66', '#11234455'));
-        });
-    }
   }
   function simulate(ctx, ms, reserve) {
     c = ctx;
@@ -1210,5 +1157,5 @@ export const Horology = (() => {
     arc(262, -PI / 2, 1.5 * PI, '#30343d', 8);
     arc(262, -PI / 2, -PI / 2 + TAU * reserve, orange, 8);
   }
-  return { render, phase, month, simulate, specimen, clamp };
+  return { render, phase, month, simulate, clamp };
 })();

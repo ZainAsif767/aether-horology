@@ -25,6 +25,7 @@ export default function Materials() {
           <button
             type="button"
             className={styles.selector}
+            aria-label={`${materials.compare} ${current.name}. ${materials.next} ${metrics[next].name}`}
             aria-controls="sample-list metric-note"
             onClick={() => select(next)}
           >
@@ -35,7 +36,6 @@ export default function Materials() {
               ))}
             </span>
             <span className="tool"><RotateCw aria-hidden="true" /></span>
-            <span className="sr-only"> → {metrics[next].name}</span>
           </button>
         </div>
 

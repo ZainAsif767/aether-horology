@@ -3,7 +3,7 @@ import { brand } from '@/content';
 import styles from './system.module.css';
 
 export { SoundProvider, SoundToggle } from './Sound';
-export { IndexSweep, Reveal } from './Motion';
+export { Reveal } from './Motion';
 
 type Styled = { className?: string };
 

@@ -213,7 +213,7 @@
 }
 
 @media (scripting: none), print {
-  .selector, .chapter [role='status'] { display: none; }
+  .compare, .chapter [role='status'] { display: none; }
   .list { margin-top: 2rem; }
   .notes { gap: .7rem; }
   .sample { grid-template-columns: 1fr; }

@@ -14,6 +14,5 @@ export declare const Horology: {
   phase(ms: number): number;
   month: number;
   simulate(ctx: CanvasRenderingContext2D, ms: number, reserve: number): void;
-  specimen(ctx: CanvasRenderingContext2D, kind: number): void;
   clamp(value: number, min?: number, max?: number): number;
 };

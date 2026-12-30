@@ -1,27 +1,9 @@
 'use client';
 
 import { inView } from 'motion';
-import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
-
-export function IndexSweep({ onDone }: { onDone?: () => void }) {
-  const finish = useEffectEvent(() => {
-    document.documentElement.dataset.ready = '';
-    window.dispatchEvent(new Event('aether:ready'));
-    onDone?.();
-  });
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(finish);
-    return () => {
-      cancelAnimationFrame(frame);
-      delete document.documentElement.dataset.ready;
-    };
-  }, []);
-
-  return null;
-}
 
 type RevealProps = {
   children: ReactNode;

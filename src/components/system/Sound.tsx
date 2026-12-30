@@ -3,10 +3,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { MotionConfig, useInView } from 'motion/react';
 import { controls } from '@/content';
-import { IndexSweep } from './Motion';
 import styles from './system.module.css';
 
-// Two falling sine tones per half-swing, alternating the pitches from app.js.
+// Two falling sine tones per half-swing, alternating between tick and tock.
 function startEscapement(audio: AudioContext) {
   const output = audio.createGain();
   output.connect(audio.destination);
@@ -110,7 +109,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <SoundContext.Provider value={{ enabled, toggle }}>
-        <IndexSweep />
         {children}
         <div role="status" className={styles.status}>{error && controls.soundError}</div>
       </SoundContext.Provider>

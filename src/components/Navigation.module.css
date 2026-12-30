@@ -98,6 +98,7 @@
 }
 
 @media (width < 1090px) {
+  :global(html):has(.header[data-open='true']) { overflow: hidden; }
   .header { grid-template-columns: auto 1fr auto; }
   .header[data-open='true'] {
     background-color: var(--night);

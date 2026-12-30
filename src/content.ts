@@ -147,7 +147,8 @@ export const materials = {
   kicker: nav[3].label,
   title: 'Case and crystal',
   intro: 'Compare titanium, forged carbon and sapphire.',
-  compare: 'Compare materials by',
+  compare: 'Change property',
+  next: 'Next',
   note: 'Values are estimates for this concept watch.',
 } as const;
 

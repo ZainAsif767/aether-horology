@@ -253,7 +253,6 @@
     background: url('/orbit.webp') right 50% / cover no-repeat;
     opacity: .48;
   }
-  .hint { right: var(--gutter); }
   .controls { margin-top: 0; padding-bottom: 36px; }
   .controls hr:first-child { display: none; }
   .surface { width: clamp(42px, 10.5vw, 64px); }
@@ -262,7 +261,14 @@
 }
 @media (width < 580px) {
   .heading { padding-block: 28px 20px; }
-  .hint { display: none; }
+  .hint {
+    max-width: 7em;
+    text-align: center;
+    font-size: .5625rem;
+    letter-spacing: .12em;
+    color: var(--ink);
+    text-shadow: 0 1px 3px var(--night);
+  }
   .swatches { gap: 15px; }
   .choice span { font-size: .625rem; }
   .choice strong { margin-top: .28em; font-size: clamp(1rem, 4.7vw, 1.3125rem); }
@@ -296,7 +302,7 @@
   .dialogFoot button { width: 100%; }
 }
 @media (scripting: none) {
-  .hint, .swatches input, .surface::after, .reserve, .choice strong { display: none; }
+  .heading p, .hint, .swatches input, .surface::after, .reserve, .choice strong { display: none; }
   .bank { display: block; }
   .swatches { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
   .swatches label { cursor: auto; }

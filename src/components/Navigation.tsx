@@ -10,7 +10,7 @@ const configure = nav[nav.length - 1];
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<SectionId>(nav[0].id);
+  const [active, setActive] = useState<SectionId>();
   const [scrolled, setScrolled] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);

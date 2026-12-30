@@ -1,5 +1,7 @@
 .hero {
   --edge: clamp(18px, 4svh, 60px);
+  /* The photo and its inspection target share the same frame. */
+  --timepiece-height: min(75%, 65vw);
   height: max(480px, 100svh);
   display: grid;
   align-items: center;
@@ -105,7 +107,7 @@
   position: absolute;
   left: 70%;
   top: 50%;
-  height: min(75%, 65vw);
+  height: var(--timepiece-height);
   aspect-ratio: 3 / 4;
   transform: translate(-50%, -50%);
   clip-path: polygon(56% 0, 98% 0, 92% 55%, 60% 100%, 9% 100%, 6% 35%);
@@ -160,7 +162,8 @@
 
 .tools > span { color: var(--muted); margin-right: auto; }
 .tools button { gap: 1em; }
-.tools button:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--accent-ink); }
+.exhibit[data-night="true"] .tools button:first-of-type,
+.tools button[aria-expanded="true"] { color: var(--accent-ink); }
 .panel input {
   appearance: none;
   width: 18vw;
@@ -236,8 +239,13 @@
   .tools button { letter-spacing: .1em; }
 }
 
+@media (width >= 760px) and (orientation: portrait) {
+  .hero { --timepiece-height: min(75%, 74vw); }
+}
+
 @media (width < 760px) {
   .hero {
+    --timepiece-height: min(48%, 117vw);
     height: max(680px, 100svh);
     grid-template-rows: 60% 1fr 7%;
   }
@@ -264,7 +272,6 @@
   .inspect::before {
     top: 35%;
     left: 50%;
-    height: min(48%, 117vw);
   }
 
   .inspect { margin-bottom: 3svh; }

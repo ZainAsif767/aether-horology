@@ -32,7 +32,7 @@ function Inspection() {
         </div>
         <div className={styles.tools} role="group" aria-label={hero.tools}>
           <span className="micro">{hero.drag}</span>
-          <button type="button" className="micro" aria-label={hero.lume} aria-pressed={night}
+          <button type="button" className="micro" aria-label={night ? hero.day : hero.lume}
             onClick={() => setNight(!night)}>
             <span className="tool">{night ? <Sun aria-hidden /> : <Moon aria-hidden />}</span>
             {night ? hero.day : hero.night}
