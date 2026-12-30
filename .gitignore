@@ -1,9 +1,8 @@
 node_modules/
 .next/
-out/
 *.tsbuildinfo
 next-env.d.ts
 .impeccable/
 .DS_Store
 .env*
-/Aether-X01-site.zip
+.vercel/

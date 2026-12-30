@@ -2,23 +2,18 @@
 
 An interactive concept watch built with Next.js App Router, React, TypeScript, Motion and a layered Canvas 2D movement. The watch, dial, moonphase and escapement run on the visitor’s device. No account, server API or external asset requests are required.
 
-## Present the watch
+## Development and deployment
 
-Open **Aether-X01.html** in a modern browser for a self-contained offline presentation. It includes the same React components and rendering engine as the website. For a public showcase, deploy the contents of the Next.js static export at the root of a site.
-
-## Develop and publish
-
-Use Node.js 24 LTS and npm. Run `npm ci` and `npm run dev` for development.
+Use Node.js 24 LTS and npm. Install the locked dependencies with `npm ci` and start the development server with `npm run dev`.
 
 | Command | Result |
 | --- | --- |
 | `npm run typecheck` | Check TypeScript without emitting JavaScript |
 | `npm run lint` | Check the application with ESLint |
-| `npm run build` | Generate the static website in `out/` |
-| `npm start` | Serve that production export locally |
-| `npm run portable` | Rebuild the offline HTML from the current source |
+| `npm run build` | Build the Next.js application |
+| `npm start` | Start the production Next.js server locally |
 
-Set `SITE_URL` to the final absolute origin during the production build for the canonical URL, social preview and sitemap. With no origin set, the export omits domain-specific metadata. Serve `404.html` for unknown paths.
+For Vercel, import the GitHub repository with the Next.js preset and this directory as the project root. Leave build and output settings at their defaults. Select the branch containing the redesign as your production branch. Set `SITE_URL` to your final HTTPS origin if using a custom domain. Otherwise the site can use Vercel’s production project URL for canonical links, social previews and the sitemap.
 
 ## Source map
 
@@ -26,15 +21,15 @@ Set `SITE_URL` to the final absolute origin during the production build for the 
 - `src/content.ts` contains the editorial copy, specifications, material data and options.
 - `src/components/watch/` holds the interactive renderer and the shared movement model. This is a 2.5D illustration with schematic gear teeth and cutaways.
 - `src/components/system/` contains the shared controls, motion and opt-in synthesized escapement.
-- `fonts/` contains the original Inter, Space Grotesk and JetBrains Mono files and licenses. Anton comes from Fontsource.
-- `pack.mjs` renders the React tree and embeds the client bundle, styles, artwork and fonts in one offline file. Rebuild it after source changes.
+- `src/components/orbit/` layers concept artwork of the X-01 over a lunar landscape. The campaign images are AI-generated illustrations of the concept, with the watch based on the original schematic. The live movement is rendered separately in the interactive inspector.
+- Typography uses locally served Bodoni Moda and Manrope from Fontsource, plus JetBrains Mono.
 
 ## Controls
 
-- Drag the watch or focus it and use the arrow keys. Home or a double-click restores its orientation. On touchscreens, drag horizontally to tilt and vertically to scroll. Expand the watch for free two-axis touch control.
+- Select **Inspect watch** to see the running movement. Drag the watch or focus it and use the arrow keys. Home or a double-click restores its orientation. On touchscreens, drag horizontally to tilt and vertically to scroll.
 - The moon button lights the indices. The layers button opens a separation slider. Escape closes the expanded view, menu or certificate.
-- Under Architecture, choose a numbered callout or component name. Moving the separation slider preserves the selected layer.
-- Under Simulator, move the crown. Arrow keys advance or rewind one hour, Page Up and Page Down change one day, and Now returns to local time. Sound is opt-in.
+- Under Movement, choose a numbered callout or component name. Moving the separation slider preserves the selected layer.
+- Under Moonphase, move the crown. Arrow keys advance or rewind one hour, Page Up and Page Down change one day, and Now returns to local time. Sound is opt-in.
 - Under Materials, switch between comparison metrics. Thermal resistance assumes a 1 mm thick sample with a 1 cm² area. These are illustrative properties of a fictional product. They are unsuitable for engineering validation.
 - Save configuration stores the latest finish, strap, serial and date in this browser's local storage. Selecting another combination and saving it replaces that record. Save the PNG to keep a copy independently. Storage may be unavailable or specific to the file location, especially in private browsing. No data is sent to a server and no commercial reservation is made.
 
