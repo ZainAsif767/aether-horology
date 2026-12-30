@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { ChevronDown, RotateCcw } from 'lucide-react';
 import { ChapterLabel, Reveal, SoundToggle } from '@/components/system';
 import { Horology } from '@/components/watch/movement.js';
 import { simulator, layers, specs } from '@/content';
@@ -16,7 +16,53 @@ const date = new Intl.DateTimeFormat('en-GB', { month: 'short', day: 'numeric', 
 const counter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function Instrument({ time, reserve }: { time: number; reserve: number }) {
+// Fixed coordinates keep the stars still during clock updates and hydration.
+const stars = Array.from({ length: 4 }, (_, depth) => {
+  let seed = depth + 41;
+  const coordinate = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor(900 * seed / 4294967296);
+  };
+  return Array.from({ length: 540 >> depth }, () => `M${coordinate()} ${coordinate()}h.01`).join('');
+});
+
+const sky = (
+  <svg aria-hidden className={styles.sky} viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice">
+    {stars.map((path, i) => <path key={i} d={path} stroke="currentColor" strokeLinecap="round"
+      strokeWidth={.6 + .32 * i} strokeOpacity={.3 + .16 * i} />)}
+  </svg>
+);
+
+// The outer scale uses the same eight phases as the textual reading.
+const chart = (
+  <svg className={styles.chart} viewBox="-330 -330 660 660" fill="none" stroke="currentColor" aria-hidden>
+    <circle r="404" strokeOpacity=".2" strokeWidth=".65" />
+    <circle r="470" strokeOpacity=".3" strokeDasharray="1 7" />
+    <ellipse rx="516" ry="194" transform="rotate(-27)" strokeOpacity=".34" strokeWidth=".7" />
+    <circle r="367" strokeOpacity=".38" strokeWidth=".9" />
+    <circle r="341" strokeOpacity=".6" strokeDasharray="1 4.952" strokeWidth="3" />
+    {simulator.phases.map((name, i) => {
+      const angle = i * Math.PI / 4;
+      const x = (367 * Math.sin(angle)).toFixed(2);
+      const y = (-367 * Math.cos(angle)).toFixed(2);
+      const limb = i <= 4 ? 1 : 0;
+      const shadow = (i > 2 && i <= 4) || i === 7 ? 1 : 0;
+      const radius = Math.abs(10 * Math.cos(angle)).toFixed(2);
+      return (
+        <g key={name} transform={`translate(${x} ${y})`}>
+          <circle r="14" fill="var(--night)" stroke="none" />
+          <circle r="10" strokeWidth="1.25" />
+          {i !== 0 && (
+            <path stroke="none" fill="currentColor"
+              d={`M0 -10a10 10 0 0 ${limb} 0 20a${radius} 10 0 0 ${shadow} 0 -20`} />
+          )}
+        </g>
+      );
+    })}
+  </svg>
+);
+
+function Instrument({ time, reserve, phase }: { time: number; reserve: number; phase: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const draw = useRef<ReturnType<typeof createInstrument> | null>(null);
 
@@ -31,7 +77,13 @@ function Instrument({ time, reserve }: { time: number; reserve: number }) {
   }, [time, reserve]);
 
   return (
-    <div className={styles.instrument} role="img" aria-label={simulator.watchLabel}>
+    <div className={styles.instrument} role="img" aria-label={simulator.watchLabel}
+      style={{ '--phase': `${phase}turn`, '--marker': `${Math.round(phase * 8) / 8}turn` } as CSSProperties}>
+      {sky}
+      {chart}
+      <svg className={styles.pointer} viewBox="-330 -330 660 660" aria-hidden>
+        <circle cy="-367" r="18" stroke="var(--accent)" fill="none" strokeWidth="2" />
+      </svg>
       <canvas id="sim" ref={ref} aria-hidden />
       <svg viewBox="-330 -330 660 660" className={styles.fallback} aria-hidden>
         <defs>
@@ -66,23 +118,31 @@ const impulse = Array.from({ length: 64 }, (_, i) => {
   return `L${i} ${(24 - swing * 26).toFixed(1)}`;
 }).join('');
 
-function Escapement() {
+function Escapement({ minutes }: { minutes: number }) {
   return (
     <div className={styles.escapement}>
-      <div className={styles.trace}>
-        <div>
-          <div className="micro">{simulator.escapement}</div>
+      <details>
+        <summary className={styles.trace}>
+          <span className="micro">{simulator.escapement}</span>
+          <svg viewBox="0 0 512 48" preserveAspectRatio="none" aria-hidden>
+            <defs>
+              <path id="half-swing" d={`M0 24${impulse}L64 24`} fill="none" stroke="var(--accent)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            </defs>
+            <g>{Array.from({ length: 9 }, (_, i) => <use key={i} href="#half-swing" x={64 * i} />)}</g>
+          </svg>
           <strong>{simulator.rate}</strong>
-        </div>
-        <svg viewBox="0 0 512 48" preserveAspectRatio="none" aria-hidden>
-          <defs>
-            <path id="half-swing" d={`M0 24${impulse}L64 24`} fill="none" stroke="var(--accent)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-          </defs>
-          <g>{Array.from({ length: 9 }, (_, i) => <use key={i} href="#half-swing" x={64 * i} />)}</g>
-        </svg>
-        <SoundToggle compact />
-      </div>
-      <p>{simulator.beat}</p>
+          <ChevronDown size={16} aria-hidden />
+        </summary>
+        <p>{simulator.beat}</p>
+        <dl className={styles.wheels}>
+          <dt className="micro">{simulator.turns}</dt>
+          <dd>{simulator.wheels.map((wheel, i) => (
+            <span key={wheel}>{wheel} <b>{counter.format(minutes * [1 / 60, 8 / 60, 1][i])}</b></span>
+          ))}</dd>
+        </dl>
+        <p>{simulator.note}</p>
+      </details>
+      <SoundToggle compact />
     </div>
   );
 }
@@ -101,11 +161,13 @@ export default function Simulator() {
       setTime(now);
       timer = window.setTimeout(tick, interval - now % interval);
     }
+    const element = section.current!;
     const observer = new IntersectionObserver(([entry]) => {
       window.clearTimeout(timer);
+      element.toggleAttribute('data-visible', entry.isIntersecting);
       if (entry.isIntersecting) tick();
     }, { rootMargin: '120px' });
-    observer.observe(section.current!);
+    observer.observe(element);
     return () => {
       observer.disconnect();
       window.clearTimeout(timer);
@@ -136,7 +198,7 @@ export default function Simulator() {
         <p>{simulator.intro}</p>
       </Reveal>
 
-      <Instrument time={future} reserve={reserve} />
+      <Instrument time={future} reserve={reserve} phase={phase} />
 
       <div className={styles.panel}>
         <div className={styles.controls}>
@@ -172,17 +234,10 @@ export default function Simulator() {
             <dt className="micro">{simulator.reserve}</dt>
             <dd>{(reserve * Number(specs[1].value)).toFixed(1)} h</dd>
           </div>
-          <div className={styles.wheels}>
-            <dt className="micro">{simulator.turns}</dt>
-            <dd>{simulator.wheels.map((wheel, i) => (
-              <span key={wheel}>{wheel} <b>{counter.format(minutes * [1 / 60, 8 / 60, 1][i])}</b></span>
-            ))}</dd>
-          </div>
         </dl>
         <p className={styles.static}>{layers[1].description} {layers[3].description}</p>
-        <p className={styles.note}>{simulator.note}</p>
+        <Escapement minutes={minutes} />
       </div>
-      <Escapement />
     </section>
   );
 }
