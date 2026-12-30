@@ -1,0 +1,193 @@
+@import '@fontsource/anton/latin-400.css';
+
+@font-face {
+  font-family: Inter;
+  src: url('../../fonts/inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../fonts/spacegrotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../fonts/jetbrainsmono.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f2f1ec;
+  --stock: #fcfbf6;
+  --ink: #181917;
+  --muted: #575952;
+  --rule: #c4c4bd;
+  --accent: #ff511c;
+  --accent-ink: #b62f00;
+  --night: #171a1e;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 168 168' width='168' height='168' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  --display: Anton, Impact, sans-serif;
+  --heading: 'Space Grotesk', Arial, sans-serif;
+  --body: Inter, Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --header: 80px;
+  --gutter: clamp(20px, 5vw, 112px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (width < 768px) {
+  :root {
+    --header: 68px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  scroll-padding-top: var(--header);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper) var(--grain);
+  font: 400 1rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body, h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd, fieldset {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(44px, 5vw, 100px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+
+:where(fieldset, legend, ul, ol, button) {
+  padding: 0;
+  border: none;
+}
+
+fieldset { min-width: 0; }
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(button) { background: none; }
+:where(a) { color: inherit; text-decoration: none; }
+a, button, input[type='range'], input[type='radio'], summary {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { cursor: default; }
+svg, canvas, img { display: block; }
+[hidden] { display: none !important; }
+::selection { background: var(--accent); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--stock);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.micro {
+  font: 500 .75rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+
+:where(.action, .action-outline, .tool) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid;
+  border-radius: 2px;
+  transition: scale 150ms var(--ease), color 180ms ease,
+    background-color 180ms ease, border-color 180ms ease;
+}
+
+:where(.action, .action-outline) {
+  gap: 1.6em;
+  padding: 0 1.45em;
+  font: 600 .9375rem/1.15 var(--body);
+  letter-spacing: -.025em;
+}
+
+:where(.action) {
+  min-height: 54px;
+  background: var(--ink);
+  color: var(--stock);
+  border-color: var(--ink);
+}
+
+:where(.tool) {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+:where(.action, .action-outline, .tool) > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+
+:where(.tool):is([aria-pressed='true'], [aria-expanded='true']) {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(.action, .action-outline):hover:not(:disabled) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  :where(.tool):hover:not(:disabled) {
+    border-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  :where(.action, .action-outline, .tool):active:not(:disabled, :focus-visible) {
+    scale: .975;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
