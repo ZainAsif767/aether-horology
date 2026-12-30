@@ -209,8 +209,8 @@ export const configure = {
   watchLabel: `Configured Caliber X-01. ${tilt}`,
   finish: 'Case finish',
   strap: 'Strap material',
-  reserve: 'Reserve configuration',
-  note: 'Save your latest design in this browser and get a digital certificate. No order or payment takes place.',
+  reserve: 'Save configuration',
+  note: 'Save in this browser and download a digital certificate. No order or payment is made.',
 } as const;
 
 export const certificate = {
