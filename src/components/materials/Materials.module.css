@@ -42,7 +42,7 @@
   height: clamp(180px, min(25vw, 26svh), 360px);
   background: center / cover no-repeat;
 }
-/* Static renders of Horology.specimen at 1.8x. */
+/* Titanium and carbon use Horology.specimen at 1.8x. The crystal is a custom illustration. */
 .sample:nth-child(1) .texture { background-image: url('./titanium.webp'); }
 .sample:nth-child(2) .texture { background-image: url('./carbon.webp'); }
 .sample:nth-child(3) .texture { background-image: url('./crystal.webp'); }

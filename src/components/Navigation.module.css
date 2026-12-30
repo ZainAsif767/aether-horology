@@ -78,7 +78,16 @@
 }
 @media (width < 600px) {
   .sound > span:last-child { display: none; }
-  .sound { width: 44px; }
+  .sound { width: 44px; position: relative; }
+  .sound[aria-pressed='false']::after {
+    content: '';
+    position: absolute;
+    width: 23px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -1.5px var(--paper);
+    rotate: 45deg;
+  }
   .header .brand { font-size: 1.125rem; }
   .actions { gap: 0; }
   .configure { font-size: .8rem; padding-inline: .75em; gap: .4em; }
