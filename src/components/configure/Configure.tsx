@@ -1,8 +1,8 @@
 'use client';
 
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowUpRight, Check, Download, X } from 'lucide-react';
-import { brand, certificate, configure, finishes, straps } from '@/content';
+import { ArrowUpRight, Download, MoveHorizontal, X } from 'lucide-react';
+import { brand, certificate, configure, finishes, hero, straps } from '@/content';
 import { ChapterLabel, Rule } from '@/components/system';
 import Watch from '@/components/watch/Watch';
 import { drawProof, downloadProof, issue, parseRecord, readRecord, rows, type RecordOfIssue } from './certificate';
@@ -18,10 +18,15 @@ function Bank({ name, selected, choose }: BankProps) {
   const options = name === 'finish' ? finishes : straps;
   return (
     <fieldset className={styles.bank}>
-      <legend>
-        <span className="micro">{configure[name]}</span>
-        <strong aria-hidden="true">{options[selected]}</strong>
-      </legend>
+      <legend className="sr-only">{configure[name]}</legend>
+      <div className={styles.choice} aria-hidden="true">
+        {options.map((option, index) => (
+          <div key={option} data-selected={index === selected}>
+            <span className="micro">{configure[name]}</span>
+            <strong>{option}</strong>
+          </div>
+        ))}
+      </div>
       <div className={styles.swatches} data-kind={name}>
         {options.map((option, index) => (
           <label key={option} title={option}>
@@ -32,9 +37,7 @@ function Bank({ name, selected, choose }: BankProps) {
               checked={index === selected}
               onChange={() => choose(index)}
             />
-            <span className={styles.surface} aria-hidden="true">
-              <Check size={20} strokeWidth={3} />
-            </span>
+            <span className={styles.surface} aria-hidden="true" />
             <span className={styles.optionName}>{option}</span>
           </label>
         ))}
@@ -60,14 +63,27 @@ export default function Configure() {
   const [error, setError] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const proof = useRef<HTMLCanvasElement>(null);
+  const preview = useRef<HTMLCanvasElement>(null);
 
   function reserve() {
     const result = issue(finish, strap, record ?? initial);
     setRecord(result.record);
     setSaved(result.saved);
     setError(false);
-    drawProof(proof.current!, result.record);
+    const original = document.createElement('canvas');
+    original.width = 2400;
+    original.height = 1500;
+    drawProof(original, result.record);
+    proof.current = original;
     dialog.current?.showModal();
+
+    // Downsample once for the preview to preserve the fine type on small screens.
+    const canvas = preview.current!;
+    canvas.width = Math.min(original.width, Math.round(canvas.clientWidth * devicePixelRatio));
+    canvas.height = Math.round(canvas.width * original.height / original.width);
+    const ctx = canvas.getContext('2d')!;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(original, 0, 0, canvas.width, canvas.height);
   }
 
   async function download() {
@@ -91,11 +107,16 @@ export default function Configure() {
         <div className={styles.stage}>
           <Watch mode="configure" finish={finish} strap={strap}
             label={`${configure.watchLabel} ${finishes[finish]}, ${straps[strap]}`} />
+          <span className={`micro ${styles.hint}`} aria-hidden="true">
+            <MoveHorizontal size={22} strokeWidth={1.35} /> {hero.drag}
+          </span>
         </div>
         <div className={styles.controls}>
           <Rule />
           <Bank name="finish" selected={finish} choose={setFinish} />
+          <Rule />
           <Bank name="strap" selected={strap} choose={setStrap} />
+          <Rule />
           <div className={styles.reserve}>
             <button id="reserve-button" type="button" className="action" aria-haspopup="dialog" onClick={reserve}>
               {configure.reserve} <ArrowUpRight aria-hidden="true" />
@@ -110,6 +131,7 @@ export default function Configure() {
         ref={dialog}
         aria-labelledby="certificate-title"
         aria-describedby="saved"
+        onClose={() => { proof.current = null; }}
         onClick={event => {
           if (event.target !== event.currentTarget) return;
           const bounds = event.currentTarget.getBoundingClientRect();
@@ -123,7 +145,7 @@ export default function Configure() {
             <X aria-hidden="true" />
           </button>
         </div>
-        <canvas ref={proof} width={2400} height={1500} aria-hidden="true" />
+        <canvas ref={preview} width={2400} height={1500} aria-hidden="true" />
         {record && (
           <dl className={styles.details}>
             <div><dt>{certificate.model}</dt><dd>{brand.model}</dd></div>

@@ -10,8 +10,8 @@ export default function Footer() {
       <span className={`micro ${styles.caption}`}>
         {brand.concept} <span aria-hidden="true">/</span> {brand.model}
       </span>
-      <a href={'#' + nav[0].id} className={styles.back}>
-        {brand.back} <ArrowUp size={19} strokeWidth={1.8} aria-hidden />
+      <a href={'#' + nav[0].id} className={`micro ${styles.back}`}>
+        {brand.back} <span className="tool"><ArrowUp aria-hidden /></span>
       </a>
     </footer>
   );

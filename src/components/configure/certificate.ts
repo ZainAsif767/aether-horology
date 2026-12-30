@@ -75,32 +75,34 @@ export function drawProof(canvas: HTMLCanvasElement, record: RecordOfIssue) {
   }
 
   ctx.save();
-  ctx.fillStyle = token('paper');
+  const ground = ctx.createLinearGradient(1080, 0, 2480, 1500);
+  ground.addColorStop(0, token('paper'));
+  ground.addColorStop(1, token('stock'));
+  ctx.fillStyle = ground;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.save();
-  ctx.translate(96, 90);
+  ctx.translate(126, 112);
   ctx.scale(2, 2);
-  ctx.fillStyle = accent;
+  ctx.fillStyle = ink;
   ctx.fill(new Path2D(brand.logo));
   ctx.restore();
-  const heading = token('heading'), mono = token('mono');
-  write(brand.name, 202, 150, '700 70px ' + heading, ink, 2);
-  write(certificate.title.toUpperCase(), 100, 278, '500 34px ' + mono, muted, 2);
-  const [letter, number] = hero.title.split('-');
-  const display = '400 544px ' + token('display');
-  write(letter, 90, 817, display);
+  const body = token('body'), display = token('display');
+  write(brand.name, 246, 165, '570 52px ' + body, ink, 14);
   ctx.fillStyle = accent;
-  ctx.fillRect(350, 544, 162, 78);
-  write(number, 534, 817, display, ink, -6);
-  write(hero.subtitle.toUpperCase(), 100, 922, '500 36px ' + mono, ink, 2);
+  ctx.fillRect(130, 335, 94, 3);
+  write(certificate.title.toUpperCase(), 265, 348, '600 32px ' + body, ink, 4.5);
+  write(hero.title, 111, 705, '400 366px ' + display, ink, -16);
+  write(hero.subtitle, 128, 813, '400 51px ' + body, muted);
   rows(record).forEach(([key, value], i) => {
-    const y = 986 + i * 94;
+    const y = 914 + i * 112;
     ctx.fillStyle = token('rule');
-    ctx.fillRect(100, y, 1030, 2);
-    write(key.toUpperCase(), 100, y + 59, '500 32px ' + mono, muted, 2);
-    write(value, 438, y + 61, '600 45px ' + heading, ink, -1);
+    ctx.fillRect(130, y, 990, 2);
+    write(key.toUpperCase(), 130, y + 70, '600 30px ' + body, muted, 4.5);
+    ctx.textAlign = 'right';
+    write(value, 1120, y + 73, '400 47px ' + display, ink, -1);
+    ctx.textAlign = 'left';
   });
-  write(record.id, 99, 1398, '500 47px ' + mono, token('accent-ink'), 2);
+  write(record.id, 127, 1380, '400 43px ' + token('mono'), token('accent-ink'), 2);
   ctx.restore();
 
   const watch = document.createElement('canvas');
@@ -110,7 +112,7 @@ export function drawProof(canvas: HTMLCanvasElement, record: RecordOfIssue) {
   portrait.setTransform(1.08, 0, 0, 1.08, 715, 875);
   Horology.render(portrait, { ...record, roll: 0.36, yaw: 0.32, pitch: 0.17 }, record.date);
   ctx.save();
-  ctx.shadowColor = 'rgba(37, 27, 15, .42)';
+  ctx.shadowColor = 'rgba(0, 0, 0, .78)';
   ctx.shadowOffsetX = 48;
   ctx.shadowOffsetY = 70;
   ctx.shadowBlur = 90;
