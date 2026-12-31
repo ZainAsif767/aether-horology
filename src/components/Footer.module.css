@@ -16,6 +16,10 @@
   gap: 1.5em;
   min-height: 46px;
 }
+.credit { grid-column: 1 / -1; color: var(--muted); }
+.credit b { font-weight: inherit; color: var(--accent-ink); }
+.credit a { text-decoration: underline; text-underline-offset: .3em; }
+.credit a:hover { color: var(--accent-ink); }
 .back svg { transition: transform .35s var(--ease); }
 .back:focus-visible span { border-color: var(--accent-ink); }
 

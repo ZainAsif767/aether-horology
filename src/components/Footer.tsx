@@ -13,6 +13,10 @@ export default function Footer() {
       <a href={'#' + nav[0].id} className={`micro ${styles.back}`}>
         {brand.back} <span className="tool"><ArrowUp aria-hidden /></span>
       </a>
+      <p className={`micro ${styles.credit}`}>
+        Made with <b aria-hidden="true">♥</b><b className="sr-only">love</b> by{" "}
+        <a href="https://syedzainasif.com" target="_blank" rel="noopener noreferrer">Zain</a>
+      </p>
     </footer>
   );
 }
